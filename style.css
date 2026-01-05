@@ -1,4 +1,26 @@
 /* --- GLOBAL SETTINGS --- */
+:root {
+    /* Dark Mode (Default) - OKLCH */
+    --bg-color: oklch(14% 0.02 160);
+    --text-color: oklch(92% 0.02 140);
+    --accent-color: oklch(82% 0.15 145);
+    --card-bg: oklch(20% 0.03 155);
+    --nav-bg: oklch(14% 0.02 160 / 95%);
+    --border-color: oklch(82% 0.15 145 / 15%);
+    --logo-white: #ffffff;
+}
+
+body.light-mode {
+    /* Light Mode - OKLCH */
+    --bg-color: oklch(98% 0.01 160);
+    --text-color: oklch(20% 0.02 160);
+    --accent-color: oklch(60% 0.2 150);
+    --card-bg: oklch(92% 0.01 160);
+    --nav-bg: oklch(98% 0.01 160 / 90%);
+    --border-color: oklch(60% 0.2 150 / 20%);
+    --logo-white: oklch(20% 0.02 160);
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -11,19 +33,20 @@ html {
 }
 
 body {
-    background: oklch(14% 0.02 160);
-    color: oklch(92% 0.02 140);
+    background: var(--bg-color);
+    color: var(--text-color);
     line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
 }
 
 /* --- NAVIGATION --- */
 header {
     position: sticky;
     top: 0;
-    background: oklch(14% 0.02 160 / 95%);
+    background: var(--nav-bg);
     backdrop-filter: blur(10px);
     z-index: 100;
-    border-bottom: 1px solid oklch(82% 0.15 145 / 15%);
+    border-bottom: 1px solid var(--border-color);
 }
 
 nav {
@@ -38,11 +61,11 @@ nav {
 .logo {
     font-weight: 600;
     font-size: 24px;
-    color: oklch(82% 0.15 145);
+    color: var(--accent-color);
 }
 
 .logo span {
-    color: #fff;
+    color: var(--logo-white);
 }
 
 .nav-links {
@@ -54,53 +77,28 @@ nav {
 
 .nav-links a {
     text-decoration: none;
-    color: oklch(92% 0.02 140);
+    color: var(--text-color);
     font-size: 15px;
     transition: 0.3s;
 }
 
 .nav-links a:hover {
-    color: oklch(82% 0.15 145);
+    color: var(--accent-color);
 }
 
-/* --- DROPDOWN --- */
-.dropdown {
-    position: relative;
-}
-
-.dropdown-btn {
-    background: none;
-    border: none;
-    color: oklch(92% 0.02 140);
+/* --- DARK MODE TOGGLE --- */
+.theme-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--accent-color);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
     cursor: pointer;
-    font-size: 15px;
-}
-
-.dropdown-btn i {
-    font-size: 10px;
-}
-
-.dropdown-menu {
-    position: absolute;
-    top: 35px;
-    right: 0;
-    background: oklch(20% 0.03 155);
-    border-radius: 8px;
-    padding: 10px 0;
-    min-width: 160px;
-    display: none;
-    box-shadow: 0 10px 30px oklch(0% 0 0 / 50%);
-}
-
-.dropdown-menu a {
-    display: block;
-    padding: 10px 20px;
-    color: oklch(92% 0.02 140);
-    text-decoration: none;
-}
-
-.dropdown-menu a:hover {
-    background: oklch(28% 0.05 155);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
 }
 
 /* --- HERO --- */
@@ -112,17 +110,17 @@ nav {
     align-items: center;
     text-align: center;
     padding: 0 20px;
-    background: radial-gradient(circle at center, oklch(82% 0.15 145 / 5%) 0%, transparent 70%);
+    background: radial-gradient(circle at center, var(--accent-color) 3%, transparent 70%);
 }
 
 .profile-img {
     width: 150px;
     height: 150px;
     border-radius: 50%;
-    border: 4px solid oklch(82% 0.15 145);
+    border: 4px solid var(--accent-color);
     margin-bottom: 20px;
     object-fit: cover;
-    box-shadow: 0 0 25px oklch(82% 0.15 145 / 20%);
+    box-shadow: 0 0 25px var(--accent-color);
 }
 
 .hero h1 {
@@ -131,32 +129,21 @@ nav {
 }
 
 .hero h1 span {
-    color: oklch(82% 0.15 145);
-}
-
-.hero p {
-    opacity: 0.85;
-    margin-bottom: 25px;
-    font-size: 1.2rem;
+    color: var(--accent-color);
 }
 
 .btn {
     padding: 12px 32px;
     border-radius: 30px;
-    background: oklch(82% 0.15 145);
-    color: oklch(14% 0.02 160);
+    background: var(--accent-color);
+    color: var(--bg-color);
     text-decoration: none;
     font-weight: 600;
     transition: 0.3s;
     display: inline-block;
 }
 
-.btn:hover {
-    background: oklch(88% 0.18 140);
-    transform: scale(1.05);
-}
-
-/* --- SECTIONS --- */
+/* --- GRID & CARDS --- */
 section {
     max-width: 1100px;
     margin: auto;
@@ -166,24 +153,10 @@ section {
 section h2 {
     font-size: 32px;
     margin-bottom: 35px;
-    color: oklch(82% 0.15 145);
+    color: var(--accent-color);
     text-align: center;
 }
 
-/* About Section Specifics */
-.about-content {
-    text-align: center;
-    max-width: 800px;
-    margin: auto;
-}
-
-.about-content .quote {
-    font-style: italic;
-    color: oklch(82% 0.15 145);
-    margin-top: 20px;
-}
-
-/* --- GRID & CARDS --- */
 .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -191,17 +164,16 @@ section h2 {
 }
 
 .card {
-    background: oklch(20% 0.03 155);
+    background: var(--card-bg);
     border-radius: 15px;
     overflow: hidden;
     transition: 0.3s;
-    border: 1px solid oklch(82% 0.15 145 / 10%);
+    border: 1px solid var(--border-color);
 }
 
 .card:hover {
     transform: translateY(-10px);
-    border-color: oklch(82% 0.15 145 / 30%);
-    box-shadow: 0 20px 40px oklch(0% 0 0 / 40%);
+    border-color: var(--accent-color);
 }
 
 .card-img {
@@ -214,78 +186,30 @@ section h2 {
     padding: 25px;
 }
 
-.card-content .date {
-    color: oklch(82% 0.15 145);
-    font-weight: 600;
-    display: block;
-    margin-bottom: 5px;
+/* --- ELEMENTS --- */
+.skill-title,
+.hobby-icon,
+.skill-list i,
+.contact-icon {
+    color: var(--accent-color);
 }
 
-.hobby-icon {
-    font-size: 24px;
-    color: oklch(82% 0.15 145);
-    margin-bottom: 15px;
-}
-
-/* --- SKILL LISTS --- */
-.skill-title {
-    margin-bottom: 15px;
-    font-size: 1.1rem;
-    color: oklch(82% 0.15 145);
-}
-
-.skill-list {
-    list-style: none;
-    padding: 0;
-}
-
-.skill-list li {
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.skill-list i {
-    color: oklch(82% 0.15 145);
-}
-
-/* --- CONTACT --- */
 .contact-box {
-    background: oklch(20% 0.03 155);
+    background: var(--card-bg);
     padding: 40px;
     border-radius: 20px;
     text-align: center;
-    border: 1px solid oklch(82% 0.15 145 / 15%);
-}
-
-.contact-icon {
-    font-size: 40px;
-    color: oklch(82% 0.15 145);
-    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
 }
 
 .contact-box a {
-    color: oklch(82% 0.15 145);
+    color: var(--accent-color);
     text-decoration: none;
-    font-size: 18px;
     display: block;
     margin-top: 10px;
 }
 
-/* --- FOOTER --- */
-footer {
-    text-align: center;
-    padding: 40px;
-    font-size: 14px;
-    opacity: 0.6;
-    border-top: 1px solid oklch(82% 0.15 145 / 10%);
-}
-
-footer i {
-    color: #ef4444;
-}
-/* Hero товчлууруудыг зэрэгцүүлэх */
+/* --- BUTTONS --- */
 .hero-btns {
     display: flex;
     gap: 15px;
@@ -293,28 +217,45 @@ footer i {
     justify-content: center;
 }
 
-/* Outline (хүрээтэй) товчлуур */
 .outline-btn {
     background: transparent !important;
-    border: 2px solid oklch(82% 0.15 145);
-    color: oklch(82% 0.15 145) !important;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color) !important;
 }
 
-.outline-btn:hover {
-    background: oklch(82% 0.15 145 / 10%) !important;
-    transform: translateY(-3px);
+footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border-color);
+    opacity: 0.7;
 }
 
-/* Навигацийн жижиг CV товчлуур */
-.cv-btn-small {
-    background: oklch(82% 0.15 145 / 10%);
-    padding: 5px 12px;
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 35px;
+    right: 0;
+    background: var(--card-bg);
     border-radius: 8px;
-    border: 1px solid oklch(82% 0.15 145 / 30%);
-    font-weight: 600;
+    display: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
 }
 
-.cv-btn-small:hover {
-    background: oklch(82% 0.15 145);
-    color: oklch(14% 0.02 160) !important;
+.dropdown-menu a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--text-color);
+    text-decoration: none;
 }
